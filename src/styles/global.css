@@ -1,0 +1,404 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,400&family=Inter:wght@300;400;500;600&display=swap');
+
+/* ── Reset & base ── */
+html, body, [data-testid="stAppViewContainer"] {
+    background-color: #0F1117 !important;
+    color: #F2EDE4 !important;
+    font-family: 'Inter', sans-serif !important;
+}
+
+[data-testid="stAppViewContainer"] > .main {
+    background-color: #0F1117 !important;
+}
+
+[data-testid="block-container"] {
+    padding-top: 1.5rem !important;
+    padding-bottom: 2rem !important;
+    padding-left: 2rem !important;
+    padding-right: 2rem !important;
+    max-width: 860px !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+}
+
+/* ── Hide Streamlit chrome ── */
+#MainMenu, footer, header, [data-testid="stToolbar"] {
+    display: none !important;
+}
+
+/* ── Hero ── */
+.hero {
+    text-align: center;
+    padding: 0.8rem 0 0.6rem;
+}
+
+.hero-headline {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.8rem, 4vw, 2.8rem);
+    font-weight: 700;
+    line-height: 1.1;
+    color: #F2EDE4;
+    margin: 0;
+}
+
+.hero-headline em {
+    font-style: italic;
+    color: #E8943A;
+}
+
+/* ── Form card ── */
+.form-card {
+    background: #171A22;
+    border: 1px solid #252830;
+    border-radius: 12px;
+    padding: 1.4rem 1.6rem 1.4rem;
+    margin-bottom: 2rem;
+    margin-top: 0.2rem;
+}
+
+.form-section-label {
+    font-size: 0.65rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: #5C5850;
+    margin-bottom: 0.6rem;
+    margin-top: 1rem;
+}
+
+.form-section-label:first-child {
+    margin-top: 0;
+}
+
+/* ── Streamlit input overrides ── */
+[data-testid="stTextInput"] input,
+[data-testid="stSelectbox"] > div > div,
+[data-testid="stNumberInput"] input,
+[data-testid="stDateInput"] input {
+    background: #0F1117 !important;
+    border: 1px solid #252830 !important;
+    border-radius: 8px !important;
+    color: #F2EDE4 !important;
+    font-family: 'Inter', sans-serif !important;
+    font-size: 0.88rem !important;
+}
+
+[data-testid="stTextInput"] input:focus,
+[data-testid="stNumberInput"] input:focus {
+    border-color: #E8943A !important;
+    box-shadow: 0 0 0 2px rgba(232,148,58,0.15) !important;
+}
+
+[data-testid="stTextInput"] label,
+[data-testid="stSelectbox"] label,
+[data-testid="stNumberInput"] label,
+[data-testid="stDateInput"] label,
+[data-testid="stRadio"] label {
+    color: #8A8478 !important;
+    font-size: 0.78rem !important;
+    font-weight: 400 !important;
+}
+
+[data-testid="stRadio"] > div {
+    gap: 0.5rem !important;
+    flex-direction: row !important;
+    flex-wrap: wrap;
+}
+
+[data-testid="stRadio"] [data-baseweb="radio"] {
+    background: #0F1117 !important;
+    border: 1px solid #252830 !important;
+    border-radius: 8px !important;
+    padding: 0.4rem 0.9rem !important;
+}
+
+/* ── Primary button ── */
+[data-testid="stButton"] > button {
+    background: #E8943A !important;
+    color: #0F1117 !important;
+    border: none !important;
+    border-radius: 8px !important;
+    font-family: 'Inter', sans-serif !important;
+    font-weight: 600 !important;
+    font-size: 0.88rem !important;
+    padding: 0.6rem 2rem !important;
+    transition: opacity 0.15s ease !important;
+}
+
+[data-testid="stButton"] > button:hover {
+    opacity: 0.88 !important;
+}
+
+/* ── Itinerary ── */
+.itin-header {
+    margin-bottom: 1rem;
+}
+
+.itin-label {
+    font-size: 0.65rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: #E8943A;
+    margin-bottom: 0.3rem;
+}
+
+.itin-route {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: #F2EDE4;
+    line-height: 1.2;
+}
+
+.itin-meta {
+    font-size: 0.78rem;
+    color: #5C5850;
+    margin-top: 0.3rem;
+}
+
+/* ── Day cards ── */
+.day-card {
+    background: #171A22;
+    border: 1px solid #252830;
+    border-radius: 10px;
+    padding: 1.2rem 1.4rem;
+    margin-bottom: 0.9rem;
+    position: relative;
+    overflow: hidden;
+}
+
+.day-card::before {
+    content: '';
+    position: absolute;
+    left: 0; top: 0; bottom: 0;
+    width: 3px;
+    background: #E8943A;
+    opacity: 0.5;
+}
+
+.day-label {
+    font-size: 0.65rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: #E8943A;
+    margin-bottom: 0.2rem;
+}
+
+.day-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: #F2EDE4;
+    margin-bottom: 0.8rem;
+}
+
+.slot-row {
+    display: flex;
+    gap: 0.9rem;
+    margin-bottom: 0.7rem;
+    align-items: flex-start;
+}
+
+.slot-time {
+    font-size: 0.65rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: #5C5850;
+    min-width: 58px;
+    padding-top: 2px;
+}
+
+.slot-content { flex: 1; }
+
+.slot-place {
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: #F2EDE4;
+    margin-bottom: 0.12rem;
+}
+
+.slot-detail {
+    font-size: 0.78rem;
+    color: #6B6860;
+    line-height: 1.5;
+}
+
+.slot-food {
+    display: inline-block;
+    font-size: 0.72rem;
+    font-weight: 500;
+    color: #E8943A;
+    background: rgba(232,148,58,0.1);
+    border-radius: 4px;
+    padding: 0.1rem 0.45rem;
+    margin-top: 0.25rem;
+}
+
+.local-tip {
+    margin-top: 0.2rem;
+    padding: 0.6rem 0.9rem;
+    background: rgba(124,154,138,0.07);
+    border-left: 2px solid #7C9A8A;
+    border-radius: 0 5px 5px 0;
+    font-size: 0.76rem;
+    color: #7C9A8A;
+    line-height: 1.5;
+}
+
+/* ── Cost sidebar ── */
+.cost-card {
+    background: #171A22;
+    border: 1px solid #252830;
+    border-radius: 10px;
+    padding: 1.2rem;
+    position: sticky;
+    top: 1rem;
+}
+
+.cost-header {
+    font-size: 0.65rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: #5C5850;
+    margin-bottom: 1rem;
+}
+
+.cost-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.45rem 0;
+    border-bottom: 1px solid #1E2028;
+    font-size: 0.84rem;
+}
+
+.cost-label { color: #8A8478; }
+.cost-value { color: #F2EDE4; font-weight: 500; font-variant-numeric: tabular-nums; }
+
+.cost-total-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 0.9rem;
+    padding-top: 0.9rem;
+    border-top: 1px solid #E8943A;
+}
+
+.cost-total-label {
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: #F2EDE4;
+}
+
+.cost-total-value {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: #E8943A;
+}
+
+.budget-bar-wrap { margin-top: 1rem; }
+
+.budget-bar-label {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.7rem;
+    color: #5C5850;
+    margin-bottom: 0.35rem;
+}
+
+.budget-bar-bg {
+    height: 3px;
+    background: #1E2028;
+    border-radius: 2px;
+    overflow: hidden;
+}
+
+.budget-bar-fill {
+    height: 100%;
+    border-radius: 2px;
+    background: #E8943A;
+}
+
+.budget-bar-fill.over { background: #D85A3A; }
+
+/* ── Eval scores ── */
+.eval-section {
+    margin-top: 1.2rem;
+    padding-top: 1rem;
+    border-top: 1px solid #1E2028;
+}
+
+.eval-label {
+    font-size: 0.65rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: #5C5850;
+    margin-bottom: 0.6rem;
+}
+
+.eval-metric {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.8rem;
+    margin-bottom: 0.4rem;
+}
+
+.eval-name { color: #8A8478; }
+.eval-score { font-weight: 600; color: #7C9A8A; }
+.eval-score.low { color: #D85A3A; }
+
+/* ── Transport badge ── */
+.transport-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    font-size: 0.72rem;
+    font-weight: 500;
+    color: #8A8478;
+    background: #1E2028;
+    border-radius: 20px;
+    padding: 0.2rem 0.65rem;
+    margin-top: 0.4rem;
+}
+
+/* ── Airport confirm ── */
+.airport-confirm {
+    background: rgba(232,148,58,0.07);
+    border: 1px solid rgba(232,148,58,0.22);
+    border-radius: 8px;
+    padding: 0.8rem 1rem;
+    margin: 0.7rem 0;
+    font-size: 0.82rem;
+    color: #C47A2E;
+    line-height: 1.5;
+}
+
+/* ── Reset wrap ── */
+.reset-wrap {
+    margin-top: 1.5rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid #1E2028;
+}
+
+/* ── Section divider ── */
+.section-divider {
+    border: none;
+    border-top: 1px solid #1E2028;
+    margin: 2rem 0;
+}
+
+/* ── Streamlit main block styled as form card ── */
+[data-testid="stVerticalBlock"] > [data-testid="stVerticalBlock"]:first-of-type {
+    background: #171A22;
+    border: 1px solid #252830;
+    border-radius: 12px;
+    padding: 1rem;
+}
