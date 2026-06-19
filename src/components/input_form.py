@@ -18,7 +18,7 @@ def render_input_form():
     st.markdown('<div class="form-section-label">How do you want to travel?</div>', unsafe_allow_html=True)
     transport_mode = st.radio(
         label="transport_mode_radio",
-        options=["✈ Flight", "🚆 Train", "🚌 Bus"],
+        options=[" Flight", "Train", "Bus"],
         horizontal=True,
         label_visibility="collapsed",
         key="transport_mode"
