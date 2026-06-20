@@ -16,17 +16,23 @@ def render_input_form():
 
     # ── Transport mode ──
     st.markdown('<div class="form-section-label">How do you want to travel?</div>', unsafe_allow_html=True)
+    TRANSPORT_OPTIONS = ["✈ Flight", "🚆 Train", "🚌 Bus"]
+    TRANSPORT_MODE_MAP = {
+        "✈ Flight": "flight",
+        "🚆 Train":  "train",
+        "🚌 Bus":    "bus",
+    }
     transport_mode = st.radio(
         label="transport_mode_radio",
-        options=[" Flight", "Train", "Bus"],
+        options=TRANSPORT_OPTIONS,
         horizontal=True,
         label_visibility="collapsed",
         key="transport_mode"
     )
+    mode = TRANSPORT_MODE_MAP.get(transport_mode, "flight")
 
     # ── Airport / Station resolution ──
     if source_city and len(source_city) > 2:
-        mode = transport_mode.split(" ")[1].lower()
         if mode == "flight":
             airport_info = resolve_airport(source_city)
             if airport_info:
@@ -98,12 +104,23 @@ def render_input_form():
             st.error("Return date must be after departure date.")
             return
 
+        # ── Scope check: this planner covers Indian destinations only ──
+        dest_airport = resolve_airport(destination)
+        dest_station = resolve_station(destination)
+        if not dest_airport and not dest_station:
+            st.error(
+                f"'{destination}' isn't recognized as an Indian destination. "
+                "Pathwise currently covers travel within India — try a city like "
+                "Goa, Jaipur, Manali, Kashmir, or Kerala."
+            )
+            return
+
         with st.spinner(""):
             st.markdown('<div class="loading-wrap"><div class="loading-label">Planning your trip, finding real prices…</div></div>', unsafe_allow_html=True)
             result = run_travel_graph({
                 "source_city": source_city,
                 "destination": destination,
-                "transport_mode": transport_mode.split(" ")[1].lower(),
+                "transport_mode": mode,
                 "travel_start": str(travel_start),
                 "travel_end": str(travel_end),
                 "num_travelers": num_travelers,

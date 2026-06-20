@@ -39,11 +39,31 @@ SKIP_WORDS = {
     "azulejo", "portuguese empire", "mormugao",
 }
 
+# Ambiguous region names → actual tourist city.
+# Without this, "Kashmir" pulls Wikipedia's general regional page, which
+# includes Pakistan-administered areas like Deosai National Park that are
+# not reachable from an Indian-side itinerary.
+REGION_TO_CITY = {
+    "kashmir":          "Srinagar",
+    "ladakh":           "Leh",
+    "himachal":         "Shimla",
+    "uttarakhand":      "Dehradun",
+    "north east india": "Guwahati",
+    "northeast india":  "Guwahati",
+    "sikkim":           "Gangtok",
+    "andaman":          "Port Blair",
+    "lakshadweep":      "Kavaratti",
+}
+
+def _normalize_destination(city: str) -> str:
+    key = city.strip().lower()
+    return REGION_TO_CITY.get(key, city)
+
 # Module-level cache so repeated calls return immediately
 _activity_cache: dict = {}
 
 def fetch_activities_node(state: dict) -> dict:
-    destination = state["destination"]
+    destination = _normalize_destination(state["destination"])
     style       = state.get("travel_style", "budget")
     days        = state.get("effective_days", 3)
 
